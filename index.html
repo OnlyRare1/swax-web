@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swax Store</title>
+    
+    <meta name="theme-color" content="#8b5cf6">
+    <meta property="og:site_name" content="SwaxStore.xyz">
+    <meta property="og:title" content="Swax Store">
+    <meta property="og:description" content="Swax Store is the premier marketplace for top-tier digital assets, accounts, and premium tools.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1614680376593-902f74ca0d41?q=80&w=1200&auto=format&fit=crop"> 
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#050b14',
+                            card: '#0d1424',
+                            cardHover: '#141d33',
+                            blue: '#8b5cf6',      /* Purple */
+                            lightBlue: '#a78bfa', /* Light Purple */
+                            text: '#e2e8f0',
+                            muted: '#94a3b8',
+                            border: '#1e293b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        body {
+            background-color: #050b14;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* 3D Canvas Background */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* Nav & Glass effects */
+        .glass-nav {
+            background: rgba(5, 11, 20, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(5, 11, 20, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Button hover animations */
+        .btn-primary {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Typewriter Cursor Blink */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Marquee Animation for Reviews */
+        .marquee {
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 1.5rem;
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            min-width: 100%;
+            gap: 1.5rem;
+            animation: scroll 30s linear infinite;
+        }
+        .marquee-content.reverse {
+            animation-direction: reverse;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-100% - 1.5rem)); }
+        }
+        .marquee:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        .review-card {
+            width: 350px;
+            flex-shrink: 0;
+        }
+        .marquee-wrapper {
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050b14; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6; 
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-brand-blue selection:text-white" x-data="{ mobileMenuOpen: false }">
+
+    <div id="webgl-container"></div>
+
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-[72px]">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer group">
+                    <img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/crownlogo_hnoigq.webp" alt="Swax Store Logo" class="h-8 w-8 object-contain group-hover:scale-110 transition-transform duration-300">
+                    <span class="font-display font-bold text-2xl tracking-tight text-white uppercase">
+                        SWAX STORE
+                    </span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-white font-medium text-sm hover:text-brand-lightBlue transition-colors">Home</a>
+                    <a href="#products" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Products</a>
+                    <a href="#reviews" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Reviews</a>
+                    <a href="#" class="text-brand-blue hover:text-brand-lightBlue transition-colors text-xl">
+                        <i class="ph-fill ph-discord-logo"></i>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="flex items-center gap-2 px-5 py-2 rounded-full border border-gray-700 hover:border-gray-500 text-sm font-medium transition-colors">
+                        <i class="ph ph-shopping-cart text-lg"></i>
+                        Cart
+                    </button>
+                    <button class="btn-primary flex items-center gap-2 px-6 py-2 rounded-full bg-brand-blue text-white text-sm font-medium">
+                        <i class="ph ph-sign-in text-lg"></i>
+                        Dashboard
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-gray-300 hover:text-white">
+                        <i class="ph" :class="mobileMenuOpen ? 'ph-x' : 'ph-list'" style="font-size: 28px;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div x-show="mobileMenuOpen" x-transition class="md:hidden bg-brand-bg border-b border-gray-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" class="block px-3 py-2 text-base font-medium text-white hover:bg-gray-800 rounded-md">Home</a>
+                <a href="#products" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Products</a>
+                <a href="#reviews" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Reviews</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="hero-glow"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="text-left">
+                    <h1 class="text-5xl tracking-tight font-display font-bold text-white sm:text-6xl lg:text-7xl leading-[1.1]">
+                        Looking for <br>
+                        <span class="text-brand-blue" id="typewriter"></span><span class="text-brand-blue cursor-blink">|</span><br>
+                        We've got you covered.
+                    </h1>
+                    
+                    <p class="mt-6 text-base text-gray-400 sm:text-lg max-w-lg">
+                        Swax Store is the <span class="text-white font-medium">premier marketplace</span> <br>
+                        for top-tier digital assets, accounts, and premium tools.
+                    </p>
+                    
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                        <button class="flex items-center justify-center gap-2 px-8 py-3.5 border border-gray-600 rounded-full text-white hover:bg-white/5 transition-colors font-medium">
+                            <i class="ph-fill ph-discord-logo text-xl"></i>
+                            Join Community
+                        </button>
+                        <a href="#products" class="btn-primary flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-white bg-brand-blue font-medium">
+                            <i class="ph ph-caret-double-down text-xl"></i>
+                            View Products
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative hidden lg:block h-[500px]">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="relative w-full h-full max-w-md mx-auto">
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-blue/30 rounded-full blur-[80px]"></div>
+                            
+                            <div class="absolute top-[10%] right-[10%] animate-[bounce_4s_infinite]">
+                                <div class="w-32 h-32 bg-brand-card border border-brand-border rounded-2xl flex items-center justify-center rotate-12 shadow-2xl">
+                                    <i class="ph-fill ph-game-controller text-5xl text-brand-blue"></i>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-[20%] left-[10%] animate-[bounce_5s_infinite]">
+                                <div class="w-40 h-40 bg-[#0a101d] border border-brand-blue/30 rounded-2xl flex items-center justify-center -rotate-6 shadow-2xl overflow-hidden relative">
+                                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-blue/20 to-transparent"></div>
+                                    <i class="ph-fill ph-shield-check text-6xl text-brand-lightBlue"></i>
+                                </div>
+                            </div>
+                            <div class="absolute top-[40%] left-[30%] z-10 animate-[bounce_6s_infinite]">
+                                <div class="w-48 h-48 bg-gradient-to-br from-brand-blue to-purple-800 rounded-2xl flex items-center justify-center shadow-[0_0_40px_rgba(139,92,246,0.4)]">
+                                    <i class="ph-fill ph-crown text-7xl text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </main>
+
+    <section class="py-16 border-t border-b border-brand-border bg-[#070d18]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16">
+                <div class="text-center md:text-left">
+                    <div class="inline-flex w-14 h-14 rounded-full bg-brand-blue items-center justify-center text-white mb-5 shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+                        <i class="ph-fill ph-seal-check text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Unmatched Standards</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Each item undergoes rigorous testing and verification prior to dispatch. We ensure you get precisely what you expect.</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <div class="inline-flex w-14 h-14 rounded-full bg-brand-blue items-center justify-center text-white mb-5 shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+                        <i class="ph-fill ph-truck text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Lightning-Fast Dispatch</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Our automated infrastructure guarantees you receive your digital goods moments after your transaction completes.</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <div class="inline-flex w-14 h-14 rounded-full bg-brand-blue items-center justify-center text-white mb-5 shadow-[0_0_20px_rgba(139,92,246,0.4)]">
+                        <i class="ph-fill ph-lifebuoy text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">24/7 Assistance</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Our dedicated helpdesk operates continuously to resolve your queries and ensure a smooth experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-lightBlue text-sm font-semibold tracking-wide uppercase">Product Catalog</span>
+                <h2 class="mt-2 text-3xl font-display font-bold text-white sm:text-4xl">Browse our collections</h2>
+                <p class="mt-3 text-gray-400 text-sm sm:text-base">Select a section below to filter and locate your ideal digital items.</p>
+            </div>
+            
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                    <i class="ph-fill ph-crosshair text-brand-blue"></i> Fortnite Accounts
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/10-20_skins_mdcbjy.webp" alt="10-20 Skins" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">10-20 Skins</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/20-50skins_twp7wf.webp" alt="20-50 Skins" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">20-50 Skins</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/Fortnite_accounts_50-100_skins_csrljn.webp" alt="50-100 Skins" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">50-100 Skins</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/100-150skins_i9m7ga.webp" alt="100-150 Skins" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">100-150 Skins</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/150-250skins_b9iowr.webp" alt="150-250 Skins" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">150-250 Skins</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042404/250-400_skins_jghgtn.webp" alt="250-400 Skins" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">250-400 Skins</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/400-600_skins_yscmeo.webp" alt="400-600 Skins" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">400-600 Skins</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/100-250tryhard_elr5up.webp" alt="100-250 Tryhard" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">100-250 Tryhard</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/100-200_20_skull_tropper_wih6sl.webp" alt="Skull Trooper Account" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Skull Trooper</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/travis_garydu.webp" alt="Travis Scott" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Travis Scott</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/bk_u1htxw.webp" alt="Black Knight" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Black Knight</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042404/leviathan_100_200_ahbkxn.webp" alt="Leviathan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Leviathan Axe</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/mint_pcimry.webp" alt="Minty Pickaxe" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Minty Pickaxe</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/merry_mint_pxumjm.webp" alt="Merry Mint" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Merry Mint</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/fortnite_azcrgj.webp" alt="Random Account" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Random Account</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/fortnitevbucks_c2bmyp.webp" alt="V-Bucks Accounts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">V-Bucks Accounts</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                    <i class="ph-fill ph-game-controller text-brand-blue"></i> Gaming Accounts
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/valorant_bnrrxu.webp" alt="Valorant" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Valorant</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/cs2prime_pgldyk.webp" alt="CS2 Prime" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">CS2 Prime</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/cs2nfa_jh1erx.webp" alt="CS2 NFA" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">CS2 NFA</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/cs2hours_euhklw.webp" alt="CS2 Hours" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">CS2 Hours</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/apex_g0rc91.webp" alt="Apex Legends" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Apex Legends</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042383/rainbow6_loyxvi.webp" alt="Rainbow Six" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Rainbow Six</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/minecraft_x3ialf.webp" alt="Minecraft" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Minecraft</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/roblox_kut0he.webp" alt="Roblox" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Roblox</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042395/clashroyale_bymbjm.webp" alt="Clash Royale" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Clash Royale</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                    <i class="ph-fill ph-monitor-play text-brand-blue"></i> Streaming & Software
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/netflix_ljn0id.webp" alt="Netflix" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Netflix</h4>
+                        <a href="https://crown-services.sellhub.cx/product/netflix-lifetime/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/hbomax_nygogy.webp" alt="HBO Max" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">HBO Max</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/disney_lbida9.webp" alt="Disney Plus" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Disney Plus</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/paramount_vtidv3.webp" alt="Paramount" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Paramount</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/crunchyroll_etjyui.webp" alt="Crunchyroll" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Crunchyroll</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/nba_k8qbov.webp" alt="NBA" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">NBA</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/ufc_qjrggq.webp" alt="UFC Accounts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">UFC Accounts</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/dazn_io9x0w.webp" alt="Dazan Accounts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Dazan Accounts</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/deezer_qooq51.webp" alt="Deezer" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Deezer</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/duolingoaccounts_jpuxas.webp" alt="Duolingo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Duolingo</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/capcutpro_zdqiux.webp" alt="Capcut Pro" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Capcut Pro</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col items-center text-center hover:border-brand-blue transition-colors group">
+                        <div class="w-full h-32 mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/nitro_vkozbw.webp" alt="Nitro Boost" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                        <h4 class="text-white font-bold mb-3 text-sm truncate w-full">Nitro Boost</h4>
+                        <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide">Purchase Auto</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="py-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-blue/10 via-brand-bg to-brand-bg border-y border-brand-border relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div>
+                    <p class="text-5xl sm:text-6xl font-display font-bold text-white mb-2 tracking-tight">2.0M+</p>
+                    <p class="text-gray-400 font-medium">Total Deliveries</p>
+                </div>
+                <div>
+                    <p class="text-5xl sm:text-6xl font-display font-bold text-white mb-2 tracking-tight">100K+</p>
+                    <p class="text-gray-400 font-medium">Active Members</p>
+                </div>
+                <div>
+                    <p class="text-5xl sm:text-6xl font-display font-bold text-white mb-2 tracking-tight">4.99</p>
+                    <p class="text-gray-400 font-medium">Global Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+            <div class="text-center">
+                <span class="text-brand-lightBlue text-sm font-semibold tracking-wide uppercase">Client Feedback</span>
+                <h2 class="mt-2 text-3xl font-display font-bold text-white sm:text-4xl">See what our users think</h2>
+                <p class="mt-3 text-gray-400 text-sm sm:text-base">Discover what our vibrant community thinks about our services and products.</p>
+            </div>
+        </div>
+        
+        <div class="marquee-wrapper flex flex-col gap-6" x-data="{ reviews: [1,2,3,4,5,6] }">
+            
+            <div class="marquee">
+                <div class="marquee-content">
+                    <template x-for="i in reviews">
+                        <div class="review-card bg-brand-card border border-brand-border rounded-xl p-6 flex flex-col justify-between hover:bg-brand-cardHover transition-colors duration-300">
+                            <div>
+                                <div class="flex text-brand-blue mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <h4 class="text-white font-medium mb-8">Automatically left after 3 days of purchase</h4>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Anonymous</span>
+                                <span class="text-gray-500">14 hours ago</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <div class="marquee-content" aria-hidden="true">
+                    <template x-for="i in reviews">
+                        <div class="review-card bg-brand-card border border-brand-border rounded-xl p-6 flex flex-col justify-between hover:bg-brand-cardHover transition-colors duration-300">
+                            <div>
+                                <div class="flex text-brand-blue mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <h4 class="text-white font-medium mb-8">Automatically left after 3 days of purchase</h4>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Anonymous</span>
+                                <span class="text-gray-500">14 hours ago</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="marquee">
+                <div class="marquee-content reverse" style="animation-duration: 35s;">
+                    <template x-for="i in reviews">
+                        <div class="review-card bg-brand-card border border-brand-border rounded-xl p-6 flex flex-col justify-between hover:bg-brand-cardHover transition-colors duration-300">
+                            <div>
+                                <div class="flex text-brand-blue mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <h4 class="text-white font-medium mb-8">Automatically left after 3 days of purchase</h4>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Anonymous</span>
+                                <span class="text-gray-500">14 hours ago</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <div class="marquee-content reverse" aria-hidden="true" style="animation-duration: 35s;">
+                    <template x-for="i in reviews">
+                        <div class="review-card bg-brand-card border border-brand-border rounded-xl p-6 flex flex-col justify-between hover:bg-brand-cardHover transition-colors duration-300">
+                            <div>
+                                <div class="flex text-brand-blue mb-4">
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                    <i class="ph-fill ph-star text-lg"></i>
+                                </div>
+                                <h4 class="text-white font-medium mb-8">Automatically left after 3 days of purchase</h4>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Anonymous</span>
+                                <span class="text-gray-500">14 hours ago</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 border-t border-brand-border bg-[#03070d]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-start">
+                
+                <div>
+                    <span class="text-brand-lightBlue text-sm font-semibold tracking-wide uppercase">Knowledge Base</span>
+                    <h2 class="mt-2 text-4xl font-display font-bold text-white mb-3">Have inquiries?</h2>
+                    <p class="text-gray-400 mb-10">We have the solutions.</p>
+                    
+                    <div class="relative w-full max-w-sm mb-10">
+                       <img src="https://res.cloudinary.com/dkesvcbnp/image/upload/v1778167276/CITYPNG.COM_HD_Yoru_Skye_Valorant_Characters_PNG_-_3000x3000_dfyvoa.png" alt="Support Team" class="w-full h-auto object-contain">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-white font-medium text-lg">Our support staff is on standby 24/7</p>
+                        <p class="text-gray-400">Typical response time: <span class="text-brand-lightBlue font-medium">10 minutes</span></p>
+                    </div>
+                    
+                    <button class="flex items-center gap-2 px-6 py-3 border border-brand-blue rounded-full text-brand-lightBlue hover:bg-brand-blue/10 transition-colors font-medium">
+                        <i class="ph-fill ph-discord-logo text-xl"></i>
+                        Support Server
+                    </button>
+                </div>
+                
+                <div class="bg-brand-card border border-brand-border rounded-2xl p-2 sm:p-4">
+                    
+                    <div x-data="{ expanded: true }" class="border-b border-brand-border/50 last:border-0">
+                        <button @click="expanded = !expanded" class="w-full flex items-center justify-between p-4 focus:outline-none">
+                            <div class="flex items-center gap-3">
+                                <span class="text-red-500 font-bold">?</span>
+                                <span class="text-white font-medium text-left">What is the post-purchase process?</span>
+                            </div>
+                            <i class="ph text-brand-blue transition-transform" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'"></i>
+                        </button>
+                        <div x-show="expanded" x-collapse x-transition class="px-4 pb-4 pt-1 text-gray-400 text-sm leading-relaxed">
+                            Once your transaction clears, our system instantly dispatches your order. Credentials and guides will be forwarded to your registered email.
+                        </div>
+                    </div>
+                    
+                    <div x-data="{ expanded: false }" class="border-b border-brand-border/50 last:border-0">
+                        <button @click="expanded = !expanded" class="w-full flex items-center justify-between p-4 focus:outline-none">
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-500 font-bold">💳</span>
+                                <span class="text-white font-medium text-left">Which payment gateways are accepted?</span>
+                            </div>
+                            <i class="ph text-brand-blue transition-transform" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'"></i>
+                        </button>
+                        <div x-show="expanded" x-collapse x-transition class="px-4 pb-4 pt-1 text-gray-400 text-sm leading-relaxed" style="display: none;">
+                            We process: • Major Credit/Debit Cards • Crypto (BTC, LTC) • Digital Wallets (PayPal, CashApp) depending on your locale.
+                        </div>
+                    </div>
+                    
+                    <div x-data="{ expanded: false }" class="border-b border-brand-border/50 last:border-0">
+                        <button @click="expanded = !expanded" class="w-full flex items-center justify-between p-4 focus:outline-none">
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-400 font-bold">⚡</span>
+                                <span class="text-white font-medium text-left">What are your delivery times?</span>
+                            </div>
+                            <i class="ph text-brand-blue transition-transform" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'"></i>
+                        </button>
+                        <div x-show="expanded" x-collapse x-transition class="px-4 pb-4 pt-1 text-gray-400 text-sm leading-relaxed" style="display: none;">
+                            Thanks to our fully autonomous backend, goods are provisioned immediately upon successful payment confirmation.
+                        </div>
+                    </div>
+                    
+                    <div x-data="{ expanded: false }" class="border-b border-brand-border/50 last:border-0">
+                        <button @click="expanded = !expanded" class="w-full flex items-center justify-between p-4 focus:outline-none">
+                            <div class="flex items-center gap-3">
+                                <span class="text-yellow-600 font-bold">🤝</span>
+                                <span class="text-white font-medium text-left">Require further assistance?</span>
+                            </div>
+                            <i class="ph text-brand-blue transition-transform" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'"></i>
+                        </button>
+                        <div x-show="expanded" x-collapse x-transition class="px-4 pb-4 pt-1 text-gray-400 text-sm leading-relaxed" style="display: none;">
+                            Hop into our community server and create a support ticket. Our moderators are active daily to help you out swiftly.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#02050a] border-t border-brand-border pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start mb-12">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/crownlogo_hnoigq.webp" alt="Swax Store Logo" class="h-8 w-8 object-contain">
+                        <span class="font-display font-bold text-2xl tracking-tight text-white uppercase">
+                            SWAX STORE
+                        </span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">© 2026 Swax Store. All rights reserved.</p>
+                    <p class="text-gray-600 text-xs">Powered by Rare Services</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-16">
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Navigation</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Home</a></li>
+                            <li><a href="#products" class="text-gray-400 hover:text-white text-sm transition-colors">Products</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Terms</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-4">Socials</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Discord</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        window.onload = function() {
+            init3DEnvironment();
+        };
+
+        function init3DEnvironment() {
+            const container = document.getElementById('webgl-container');
+            if(!container) return;
+            
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x050b14, 0.002);
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 40;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+            container.appendChild(renderer.domElement);
+
+            const sceneGroup = new THREE.Group();
+            scene.add(sceneGroup);
+
+            // Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 500;
+            const posArray = new Float32Array(particlesCount * 3);
+            const colorsArray = new Float32Array(particlesCount * 3);
+
+            const color1 = new THREE.Color(0x8b5cf6); // Brand Purple
+            const color2 = new THREE.Color(0xa78bfa); // Light Purple
+
+            for(let i = 0; i < particlesCount * 3; i+=3) {
+                posArray[i] = (Math.random() - 0.5) * 120;     
+                posArray[i+1] = (Math.random() - 0.5) * 120;   
+                posArray[i+2] = (Math.random() - 0.5) * 60;    
+
+                const mixedColor = color1.clone().lerp(color2, Math.random());
+                colorsArray[i] = mixedColor.r;
+                colorsArray[i+1] = mixedColor.g;
+                colorsArray[i+2] = mixedColor.b;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.2,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            sceneGroup.add(particlesMesh);
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+            scene.add(ambientLight);
+
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            const clock = new THREE.Clock();
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                particlesMesh.rotation.y = elapsedTime * 0.02;
+                particlesMesh.rotation.x = elapsedTime * 0.01;
+
+                targetX = mouseX * 0.001;
+                targetY = mouseY * 0.001;
+                
+                sceneGroup.rotation.x += 0.05 * (targetY - sceneGroup.rotation.x);
+                sceneGroup.rotation.y += 0.05 * (targetX - sceneGroup.rotation.y);
+                
+                camera.position.x += (mouseX * 0.005 - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY * 0.005 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        }
+
+        // Typewriter Effect Logic
+        document.addEventListener('DOMContentLoaded', function() {
+            const words = [
+                "Gaming Accounts?", 
+                "HWID Spoofers?", 
+                "Discord Accounts?", 
+                "Game Cheats?",
+                "Generators?", 
+                "Private Methods?", 
+                "Secure VPNs?", 
+                "Boosting?"
+            ];
+            
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typewriterElement = document.getElementById('typewriter');
+
+            function type() {
+                const currentWord = words[wordIndex];
+                
+                if (isDeleting) {
+                    typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 40 : 80;
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    typeSpeed = 2500; 
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                    typeSpeed = 500; 
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+
+            setTimeout(type, 500);
+        });
+    </script>
+</body>
+</html>
