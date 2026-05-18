@@ -125,7 +125,7 @@
             animation-play-state: paused;
         }
         .review-card {
-            width: 380px; /* Made slightly wider for realistic text */
+            width: 380px;
             flex-shrink: 0;
         }
         .marquee-wrapper {
@@ -280,7 +280,6 @@
             </div>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
                 <button @click="activeModal = 'fortnite'" class="bg-brand-card border border-brand-border hover:border-brand-blue rounded-xl p-6 flex flex-col items-center text-center transition-all duration-300 hover:shadow-[0_0_30px_rgba(29,78,216,0.2)] hover:-translate-y-1 group">
                     <div class="w-full aspect-video mb-6 overflow-hidden rounded-lg bg-[#0a101d] border border-brand-border p-2">
                         <img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/Fortnite_accounts_50-100_skins_csrljn.webp" alt="Fortnite Accounts" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
@@ -312,7 +311,6 @@
                     <h3 class="text-white font-bold text-xl mb-2 flex items-center gap-2"><i class="ph-fill ph-monitor-play text-brand-blue"></i> Streaming & Tools</h3>
                     <p class="text-gray-400 text-sm">Netflix, Disney, Software</p>
                 </button>
-
             </div>
         </div>
 
@@ -331,174 +329,108 @@
             <div x-show="activeModal === 'fortnite'" 
                  class="relative z-10 w-full max-w-6xl bg-brand-bg border border-brand-border rounded-2xl shadow-2xl shadow-brand-blue/20 flex flex-col max-h-[90vh]"
                  @click.stop>
-                
                 <div class="flex items-center justify-between p-4 sm:p-6 border-b border-brand-border bg-brand-card rounded-t-2xl">
                     <h3 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2"><i class="ph-fill ph-crosshair text-brand-blue"></i> Fortnite Accounts</h3>
                     <button @click="activeModal = null" class="text-gray-400 hover:text-white transition-colors bg-brand-bg p-2 rounded-lg border border-brand-border">
                         <i class="ph-bold ph-x text-xl"></i>
                     </button>
                 </div>
-                
                 <div class="p-4 sm:p-6 overflow-y-auto modal-scroll">
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/10-20_skins_mdcbjy.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">10-20 Skins</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€0.75</span>
-                                <span class="text-gray-400">43 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€0.75</span><span class="text-gray-400">43 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/10-20-Skins-Ranked-Ready-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/20-50skins_twp7wf.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">20-50 Skins</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€1.50</span>
-                                <span class="text-gray-400">24 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€1.50</span><span class="text-gray-400">24 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/20-50-Skins-Ranked-Ready-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/Fortnite_accounts_50-100_skins_csrljn.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">50-100 Skins</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€2.75</span>
-                                <span class="text-gray-400">20 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€2.75</span><span class="text-gray-400">20 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/50-100-Skins-OG-Outfits-Included-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/100-150skins_i9m7ga.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">100-150 Skins</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€5.50</span>
-                                <span class="text-gray-400">14 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€5.50</span><span class="text-gray-400">14 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/100-150-Skins-OG-Outfits-Included-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/150-250skins_b9iowr.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">150-250 Skins</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€7.50</span>
-                                <span class="text-gray-400">40 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€7.50</span><span class="text-gray-400">40 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/150-250-Skins-OG-Outfits-May-Included-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042404/250-400_skins_jghgtn.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">250-400 Skins</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€12.00</span>
-                                <span class="text-gray-400">5 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€12.00</span><span class="text-gray-400">5 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/250-400-Skins-OG-Outfits-Included-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/400-600_skins_yscmeo.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">400-600 Skins</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€25.00</span>
-                                <span class="text-gray-400">2 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€25.00</span><span class="text-gray-400">2 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/400-600-Skins-OG-Outfits-Included-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/100-250tryhard_elr5up.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">100-250 Tryhard</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€8.55</span>
-                                <span class="text-gray-400">13 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€8.55</span><span class="text-gray-400">13 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/100-250-Tryhard-SKINS-ONLY-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/100-200_20_skull_tropper_wih6sl.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Skull Trooper</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€15.00</span>
-                                <span class="text-gray-400">4 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€15.00</span><span class="text-gray-400">4 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/OG-STW-100-200-Skins-20-OG-Skull-Trooper-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/travis_garydu.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Travis Scott</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€18.50</span>
-                                <span class="text-gray-400">2 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€18.50</span><span class="text-gray-400">2 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/Travis-Scott-100-250-OG-Outfits-Included-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/bk_u1htxw.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Black Knight</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€35.00</span>
-                                <span class="text-gray-400">1 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€35.00</span><span class="text-gray-400">1 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/Black-Knight-50-250-MOST-OG-Outfits-Included-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042404/leviathan_100_200_ahbkxn.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Leviathan Axe</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€22.00</span>
-                                <span class="text-gray-400">6 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€22.00</span><span class="text-gray-400">6 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/Leviathan-Axe-100-200-Skins/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/mint_pcimry.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Minty Pickaxe</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€14.00</span>
-                                <span class="text-gray-400">8 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€14.00</span><span class="text-gray-400">8 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/Minty-Axe-100-250-OG-Outfits-Included-/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/merry_mint_pxumjm.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Merry Mint</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€10.00</span>
-                                <span class="text-gray-400">12 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€10.00</span><span class="text-gray-400">12 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042405/fortnite_azcrgj.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Random Account</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€0.50</span>
-                                <span class="text-gray-400">89 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€0.50</span><span class="text-gray-400">89 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/fortnitevbucks_c2bmyp.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">V-Bucks Accounts</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€3.00</span>
-                                <span class="text-gray-400">55 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€3.00</span><span class="text-gray-400">55 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                     </div>
@@ -519,29 +451,20 @@
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/cs2prime_pgldyk.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">CS2 Prime</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€8.00</span>
-                                <span class="text-gray-400">15 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€8.00</span><span class="text-gray-400">15 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/CS2-Prime-Account-0-300-Hrs-Medals-Included-0-2/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/cs2nfa_jh1erx.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">CS2 NFA</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€1.50</span>
-                                <span class="text-gray-400">30 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€1.50</span><span class="text-gray-400">30 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/cs2hours_euhklw.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">CS2 Hours Boosted</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€4.00</span>
-                                <span class="text-gray-400">22 in stock</span>
-                            </div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€4.00</span><span class="text-gray-400">22 in stock</span></div>
+                            <a href="https://crown-services.sellhub.cx/product/CS2-Prime-Account-1100-4000-Hrs-Medals-Included-6-8/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                     </div>
                 </div>
@@ -561,55 +484,37 @@
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/valorant_bnrrxu.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Valorant Ranked</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€5.50</span>
-                                <span class="text-gray-400">18 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€5.50</span><span class="text-gray-400">18 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/apex_g0rc91.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Apex Legends</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€4.00</span>
-                                <span class="text-gray-400">25 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€4.00</span><span class="text-gray-400">25 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042383/rainbow6_loyxvi.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Rainbow Six Siege</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€6.50</span>
-                                <span class="text-gray-400">10 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€6.50</span><span class="text-gray-400">10 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/minecraft_x3ialf.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Minecraft Premium</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€9.00</span>
-                                <span class="text-gray-400">12 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€9.00</span><span class="text-gray-400">12 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/roblox_kut0he.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Roblox Aged</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€1.00</span>
-                                <span class="text-gray-400">45 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€1.00</span><span class="text-gray-400">45 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042395/clashroyale_bymbjm.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Clash Royale Max</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€15.00</span>
-                                <span class="text-gray-400">3 in stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€15.00</span><span class="text-gray-400">3 in stock</span></div>
                             <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                     </div>
@@ -627,17 +532,12 @@
                 </div>
                 <div class="p-4 sm:p-6 overflow-y-auto modal-scroll">
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/netflix_ljn0id.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Netflix Lifetime</h4>
-                            <div class="flex justify-between items-center text-xs mb-3">
-                                <span class="text-brand-lightBlue font-semibold">€0.10</span>
-                                <span class="text-yellow-500 font-medium">Low Stock</span>
-                            </div>
+                            <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€0.10</span><span class="text-yellow-500 font-medium">Low Stock</span></div>
                             <a href="https://crown-services.sellhub.cx/product/netflix-lifetime/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
-                        
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/hbomax_nygogy.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">HBO Max</h4>
@@ -648,19 +548,19 @@
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/disney_lbida9.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Disney Plus</h4>
                             <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€2.00</span><span class="text-gray-400">22 in stock</span></div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <a href="https://crown-services.sellhub.cx/product/disney-lifetime/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/paramount_vtidv3.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Paramount+</h4>
                             <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€1.50</span><span class="text-gray-400">15 in stock</span></div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <a href="https://crown-services.sellhub.cx/product/paramount-account/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042407/crunchyroll_etjyui.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Crunchyroll Premium</h4>
                             <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€2.00</span><span class="text-gray-400">34 in stock</span></div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <a href="https://crown-services.sellhub.cx/product/New-product/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/nba_k8qbov.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
@@ -684,25 +584,25 @@
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042382/deezer_qooq51.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Deezer Premium</h4>
                             <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€1.00</span><span class="text-gray-400">40 in stock</span></div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <a href="https://crown-services.sellhub.cx/product/deezer-lifetime/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/duolingoaccounts_jpuxas.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Duolingo Plus</h4>
                             <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€2.50</span><span class="text-gray-400">28 in stock</span></div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <a href="https://crown-services.sellhub.cx/product/duolingo-lifetime/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042408/capcutpro_zdqiux.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">CapCut Pro</h4>
                             <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€4.00</span><span class="text-gray-400">12 in stock</span></div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <a href="https://crown-services.sellhub.cx/product/capcut-pro/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                         <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex flex-col hover:border-brand-blue transition-colors group">
                             <div class="w-full aspect-video mb-4 overflow-hidden rounded-lg bg-[#0a101d]"><img src="https://res.cloudinary.com/dieej74ff/image/upload/v1779042406/nitro_vkozbw.webp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"></div>
                             <h4 class="text-white font-bold mb-1 text-sm truncate w-full">Discord Nitro</h4>
                             <div class="flex justify-between items-center text-xs mb-3"><span class="text-brand-lightBlue font-semibold">€3.50</span><span class="text-gray-400">50 in stock</span></div>
-                            <a href="#" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
+                            <a href="https://crown-services.sellhub.cx/product/nitro-boost/" target="_blank" class="w-full py-2 bg-brand-blue/10 text-brand-lightBlue text-center rounded-lg font-medium hover:bg-brand-blue hover:text-white transition-colors text-xs uppercase tracking-wide mt-auto">Purchase Auto</a>
                         </div>
                     </div>
                 </div>
